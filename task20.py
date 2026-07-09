@@ -166,11 +166,11 @@ def recommend_movies(movie_name, df, similarity, top_n=5):
 
     movie_name = movie_name.strip()
 
-    if movie_name not in df["title"].values:
+    if movie_name not in df["title_x"].values:
 
         return None
 
-    movie_index = df[df["title"] == movie_name].index[0]
+    movie_index = df[df["title_x"] == movie_name].index[0]
 
     similarity_scores = list(enumerate(similarity[movie_index]))
 
@@ -188,7 +188,7 @@ def recommend_movies(movie_name, df, similarity, top_n=5):
 
     for item in similarity_scores[1:top_n + 1]:
 
-        movie = df.iloc[item[0]]["title"]
+        movie = df.iloc[item[0]]["title_x"]
 
         score = round(item[1], 3)
 
@@ -335,3 +335,5 @@ def main():
 if __name__ == "__main__":
 
     main()
+
+

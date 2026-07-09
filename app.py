@@ -127,11 +127,11 @@ def create_similarity(data):
 
 def recommend(movie_name, data, similarity):
 
-    if movie_name not in data["title"].values:
+    if movie_name not in data["title_x"].values:
 
         return None
 
-    index = data[data["title"] == movie_name].index[0]
+    index = data[data["title_x"] == movie_name].index[0]
 
     scores = list(
 
@@ -153,7 +153,7 @@ def recommend(movie_name, data, similarity):
 
     for item in scores:
 
-        movie = data.iloc[item[0]]["title"]
+        movie = data.iloc[item[0]]["title_x"]
 
         score = round(item[1], 3)
 
@@ -194,7 +194,7 @@ movie = st.selectbox(
 
     "Choose a Movie",
 
-    sorted(dataset["title"].unique())
+    sorted(dataset["title_x"].unique())
 
 )
 
